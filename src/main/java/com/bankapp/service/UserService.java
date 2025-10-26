@@ -15,10 +15,11 @@ public class UserService {
 
     private final AtomicInteger idGenerator = new AtomicInteger(1);
     private final AccountService accountService;
-    private final Map<Integer, User> users = new HashMap<>();
+    private final Map<Integer, User> users;
 
     public UserService(AccountService accountService) {
         this.accountService = accountService;
+        this.users = new HashMap<>();
     }
 
     public User creteUser(String login) {
@@ -38,10 +39,11 @@ public class UserService {
     }
 
     public Account addAccount(Integer userId) {
-        Account account= accountService.createAccount(userId);
+        Account account = accountService.createAccount(userId);
         users.get(userId).addAccount(account);
         return account;
     }
+
     public boolean getUserByLogin(String login) {
         return users.values().stream().filter(user -> login.equals(user.getLogin())).findFirst().isPresent();
     }
