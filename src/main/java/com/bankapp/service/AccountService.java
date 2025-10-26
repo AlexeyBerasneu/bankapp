@@ -15,23 +15,20 @@ public class AccountService {
     private final double defaultAccountAmount;
     private final double defaultAccountCommission;
     private final AtomicInteger idGenerator = new AtomicInteger(1);
-    private final Map<Integer, Account> accounts = new HashMap<>();
+    private final Map<Integer, Account> accounts;
 
     public AccountService(
             @Value("${account.default-amount}") double defaultAccountAmount,
             @Value("${accaount.transfer-commission}") double defaultAccountCommission) {
         this.defaultAccountAmount = defaultAccountAmount;
         this.defaultAccountCommission = defaultAccountCommission;
+        this.accounts = new HashMap<>();
     }
 
     public Account createAccount(Integer userId) {
         Account account = new Account(idGenerator.getAndIncrement(), userId, defaultAccountAmount);
         accounts.put(account.getId(), account);
         return account;
-    }
-
-    public Set<Integer> getAllAccountIds() {
-        return accounts.keySet();
     }
 
     public List<Account> getAllAccounts() {
